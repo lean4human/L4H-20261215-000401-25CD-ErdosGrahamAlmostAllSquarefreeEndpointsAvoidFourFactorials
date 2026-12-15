@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-000401-25CD-ErdosGrahamAlmostAllSquarefreeEndpointsAvoidFourFactorials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d6980c72021206d94212660dacc08e0eba41486d6db2a1e7acca3f81fb494c58",
+      "source": {
+        "revision": "6683c20a4873314d566e1e430cf96cb023dee894",
+        "path": "README.md",
+        "sha256": "14cc4677d366a5ac24e410dee13f37a2bcd113ec6d76bce5a241293e2b44b4ff",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "On products of factorials, printed p. 346, Four factors, paragraph on squarefree members.",
+        "prior_credit": "Erdős and Graham gave squarefree examples and noted a fixed-prime cofactor result. Fedir Yudin discusses this exact density-zero question in Section 8 and states the restriction of his proof to endpoints with a very large prime factor."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $S(n)$ count squarefree positive integers up to $n$, and let $A(n)$ count those belonging to $F_4$. Is it true that for every real $\\delta>0$ there is a positive integer $N$ such that $A(n)<\\delta S(n)$ for all integers $n\\ge N$?",
+          "title": "Erdős and Graham’s conjecture on squarefree endpoints representable with at most four factorials",
+          "value": "This question measures how often four factors suffice within the squarefree class. Its affirmative answer, together with the known negligible contribution of shorter representations, would determine the natural density of the minimum-four class."
+        },
+        "zh": {
+          "statement": "记 $S(n)$ 为不超过 $n$ 的无平方因子正整数的个数，记 $A(n)$ 为其中属于 $F_4$ 的个数。是否对每个实数 $\\delta>0$ 都存在正整数 $N$，使所有整数 $n\\ge N$ 都满足 $A(n)<\\delta S(n)$？",
+          "title": "埃尔德什和格雷厄姆关于至多四个阶乘可表示的无平方因子端点的猜想",
+          "value": "该问衡量在无平方因子整数中，四项表示有多常见。若答案为是，结合更短表示的零密度结论，可确定最少四项这一类的自然密度。"
+        }
+      }
+    }
+  }
 }
