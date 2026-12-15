@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d6980c72021206d94212660dacc08e0eba41486d6db2a1e7acca3f81fb494c58",
-      "source": {
-        "revision": "e6bd043145297209a2b548f11a62341cebf3804d",
-        "path": "README.md",
-        "sha256": "74f84417e08d4e50f364267ba6e5126754646e6745d7159825601f6040fb3f3d",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "On products of factorials, printed p. 346, Four factors, paragraph on squarefree members.",
-        "prior_credit": "Erdős and Graham gave squarefree examples and noted a fixed-prime cofactor result. Fedir Yudin discusses this exact density-zero question in Section 8 and states the restriction of his proof to endpoints with a very large prime factor."
-      },
       "reading": {
         "en": {
           "statement": "Let $S(n)$ count squarefree positive integers up to $n$, and let $A(n)$ count those belonging to $F_4$. Is it true that for every real $\\delta>0$ there is a positive integer $N$ such that $A(n)<\\delta S(n)$ for all integers $n\\ge N$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什和格雷厄姆关于至多四个阶乘可表示的无平方因子端点的猜想",
           "value": "该问衡量在无平方因子整数中，四项表示有多常见。若答案为是，结合更短表示的零密度结论，可确定最少四项这一类的自然密度。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "阈值 N≥1 包含 n=N。S(n) 计入一而始终为正，冻结分子排除一。素数端点无多项表示，这与原刊第 341 页式 (9) 一致。",
+        "correspondence": {
+          "conclusion": "令 S(n) 为区间 [1,n] 内所有无平方因子整数的个数，A(n) 为该区间内属于冻结 F₄ 的无平方因子整数的个数。对任意正实数 δ，充分大的每个 n 都有 A(n) < δ S(n)。",
+          "correspondence": "最大值条件保证真正出现端点，按有限集合计数保证每个端点合计一次。冻结稿省略了原刊唯一的单项端点 1。分子只差 1 且 S(n) 趋于无穷，故两个最终不等式互推。",
+          "definitions": "第 341 页用 [1,n] 的子集、最大元 n、平方乘积和基数上界定义 F_k。第 342 页给出逐端点计数约定。冻结稿第 13、35 行及 Target.lean 第 6–14 行落实这些定义的密度等价版本。",
+          "hypotheses": "阶乘自变量是互异的正整数，严格递增排列后最大项为所计端点。另要求容差为正实数，计数上限和最终阈值处在正整数范围。",
+          "reviewer": "site-review-gANmx0FJMf11dorwUnNKAfRGny909vNm7xMHTmY329M",
+          "scope": "仅判定冻结的无平方因子 F₄ 相对密度猜想，关联的第 353–354 页材料用于厘清最少项与计数尺度。",
+          "source_statement": "ErGr76 印刷页第 346 页 Four factors 中讨论无平方因子端点的段落提出 “in fact it seems likely that almost all squarefree integers do not belong to F₄.”"
+        },
+        "dependencies": "静态对照 Mathlib 的自然数阶乘、StrictMono、Squarefree、Finset.Icc 与计数的实数强制转换。有限差异用 S(n) 趋于无穷消去，最少四项比较另用原刊第 342 页 Theorem 2 和无平方因子整数的正自然密度。",
+        "domains": "正整数阶乘自变量、自然数项数和平方根、整数上限以及实数容差。第 12 行的平方根取自然数与原刊整数平方根取绝对值等价。",
+        "evidence": {
+          "audit_sha256": "a1974967b15172c8bd326f5f60bc317f82dad6a4c2717161aff16fde5e64692d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "034ae6a5ac0401b59fe2151aa08bc3122d8b27d8f629c1eca63987b52e934e85"
+        },
+        "nonvacuity": "任取正实数 δ 后，n 从所选阈值起有无穷多个取值。无平方因子端点 6 的 6!·5!·3! 为平方，显示分子中的表示条件可以达到。",
+        "preparer": "site-publication-e6bd043145297209a2b548f11a62341cebf3804d",
+        "reviewer": "site-review-gANmx0FJMf11dorwUnNKAfRGny909vNm7xMHTmY329M",
+        "source_sha256": "74f84417e08d4e50f364267ba6e5126754646e6745d7159825601f6040fb3f3d",
+        "target_digest": "d6980c72021206d94212660dacc08e0eba41486d6db2a1e7acca3f81fb494c58"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "On products of factorials, printed p. 346, Four factors, paragraph on squarefree members.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham gave squarefree examples and noted a fixed-prime cofactor result. Fedir Yudin discusses this exact density-zero question in Section 8 and states the restriction of his proof to endpoints with a very large prime factor.",
+        "revision": "e6bd043145297209a2b548f11a62341cebf3804d",
+        "sha256": "74f84417e08d4e50f364267ba6e5126754646e6745d7159825601f6040fb3f3d"
+      },
+      "state": "ready",
+      "target_digest": "d6980c72021206d94212660dacc08e0eba41486d6db2a1e7acca3f81fb494c58"
     }
   }
 }
