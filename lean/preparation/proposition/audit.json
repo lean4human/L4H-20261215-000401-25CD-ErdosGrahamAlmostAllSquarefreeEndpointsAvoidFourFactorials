@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "当 j 等于二时仍有独立的首项和末项，最大值条件不会空泛成立。",
+      "clause": "argument-order",
+      "conclusion": "因此这些项全处于一至 m 的闭区间，且这个集合的最大值确为 m。",
+      "definitions": "严格单调把原刊正整数子集的排序反映成逐项递增且互异的序列。",
+      "dependencies": "使用 Fin 的最后下标值 j−1 和 StrictMono 在有限全序上的通常含义。",
+      "hypotheses": "所有自变量至少为一，最后下标存在并且其对应的自变量必须等于 m。",
+      "nonvacuity": "例如 m 为六、j 为三时，序列三、五、六满足所有次序和端点要求。",
+      "quantifiers": "每个可能的项数 j 使用同一个有限序型 Fin j 枚举阶乘自变量。",
+      "scope_and_credit": "对应 ErGr76 第 341 页 Products which are squares 的子集及最大值条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正整数的阶乘乘积恒正，平方根零落在变量类型中但无法满足等式。",
+      "clause": "square-witness",
+      "conclusion": "乘积等于自然数平方这一条件恰好表达原刊所要求的整数完全平方。",
+      "definitions": "对 Fin j 的全体元素依次取自然数阶乘，再求它们的乘积。",
+      "dependencies": "有限乘积使用每个下标恰好一次，方幂与阶乘运算都在自然数内完成。",
+      "hypotheses": "原刊允许整数平方根。取绝对值给出自然数平方根，反过来可嵌入整数。",
+      "nonvacuity": "端点六由 6!、5! 和 3! 组成的乘积为 720²，平方根约束可实际满足。",
+      "quantifiers": "每个候选阶乘序列可独立选择一个自然数作为平方根见证。",
+      "scope_and_credit": "对应第 341 页 m(A) 为平方的条件，并与冻结稿第 13、35 行等式对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结 F₄ 与原刊 F₄ 仅在一处相差。该有限差异在相对密度中消失。",
+      "clause": "factor-count",
+      "conclusion": "冻结目标对所有二项、三项或四项可表示的无平方因子端点取并集。",
+      "definitions": "第 6–13 行把合法表示与项数上界组合，原刊 D_k 则是 F_k 去掉 F_{k-1}。",
+      "dependencies": "第 342 页 Fact 2、Theorem 2 和无平方因子正自然密度还给出最少四项版本的等价性。",
+      "hypotheses": "项数下限排除原刊 D₁ 的唯一端点一，所有更大的可表示端点保留。",
+      "nonvacuity": "六属于三项类并计入至多四项的分子，说明较短见证在形式化中有效。",
+      "quantifiers": "F_k 的成员资格存在一个项数 j，下界为二且上界是给定的 k。",
+      "scope_and_credit": "第 341–342 页定义支持本项划界。尤金第 8 节沿用最少四项表述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一属于无平方因子整数并进入分母。包括四在内的有非平凡平方因子的整数被筛去。",
+      "clause": "squarefree-domain",
+      "conclusion": "分母包含全部无平方因子样本，分子是同时满足短表示条件的部分。",
+      "definitions": "自然数 Squarefree 表达任一素数的平方均不整除该数。",
+      "dependencies": "依赖自然数上的 Squarefree 标准语义及 Finset.Icc 对两端的包含。",
+      "hypotheses": "区间从一开始，故只对正整数使用无平方因子的定义和计数。",
+      "nonvacuity": "一使所有正上限的分母均为正，素数也全属于这一定义所选的样本。",
+      "quantifiers": "两个计数均逐个判定正整数 m 是否无平方因子，分子再判定其表示。",
+      "scope_and_credit": "第 346 页猜想限定在无平方因子整数中，冻结稿第 13、35 行明确正整数边界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一和 n 均处在候选区间，n 为零时区间为空且在最终量词之外。",
+      "clause": "counting-range",
+      "conclusion": "端点依资格计一次，存在多个阶乘表示也不会增加该端点的计数。",
+      "definitions": "count 先取 Finset.Icc 1 n，再按谓词过滤并返回集合基数。",
+      "dependencies": "自然数基数进行实数转换后，与实数容差参与同一个实数不等式。",
+      "hypotheses": "第二个计数使用 Squarefree，首个计数使用 Squarefree 与 inFk 4 的合取。",
+      "nonvacuity": "上限等于一时分母为一而冻结分子为零，显示两种筛选确有区别。",
+      "quantifiers": "对每个自然数上限 n，两个计数在相同的正整数闭区间中逐个取值。",
+      "scope_and_credit": "第 342 页在 Theorem 2 上方采用不超过 n 的约定，第 346 页指定无平方因子总体。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "给定任意微小的正容差仍需覆盖整段尾部，包括边界 n=N。",
+      "clause": "eventual-density",
+      "conclusion": "由于 S(n)>0，严格不等式等价于 A(n)/S(n) 小于 δ，故比值趋零。",
+      "definitions": "A(n) 除以 S(n) 是以无平方因子正整数为总体的相对比例。",
+      "dependencies": "以 S(n)∼6n/π² 核对相对密度与 A(n)=o(n) 之间的等价性。",
+      "hypotheses": "选择 N 可依赖 δ 且独立于后续上限 n。两边均按同一 n 取计数。",
+      "nonvacuity": "S(n) 随 n 趋于无穷，允许用 δ 的一半与有限差异的尾部界互推原刊版本。",
+      "quantifiers": "每个实数 δ 大于零时可选择一个正整数 N，随后要求所有整数 n≥N 满足结论。",
+      "scope_and_credit": "这是埃尔德什和格雷厄姆第 346 页的最终密度问。尤金第 8 节明确保留此问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "034ae6a5ac0401b59fe2151aa08bc3122d8b27d8f629c1eca63987b52e934e85",
+  "repository": "lean4human/L4H-20261215-000401-25CD-ErdosGrahamAlmostAllSquarefreeEndpointsAvoidFourFactorials",
+  "reviewer_operation": "site-review-gANmx0FJMf11dorwUnNKAfRGny909vNm7xMHTmY329M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErGr76 印刷页第 341 页定义至多 k 项的 F_k 与最少 k 项的 D_k，第 342 页在 Theorem 2 前定义闭区间计数并给出 D₁={1}、D₂ 为大于一的平方、D₃(n)=o(n)。第 346 页 Four factors 的末段将几乎所有的范围限定为无平方因子整数，原句直接指向 F₄。原刊分子记 B(n)，冻结分子记 A(n)。对 n≥1，B(n)=A(n)+1。B 的最终上界推出 A 的最终上界。反向先令 A(n)<(δ/2)S(n)，再取充分大 n 使 1≤(δ/2)S(n)，得到 B(n)<δ S(n)。S(n)∼6n/π²，且原刊 D₁、D₂、D₃ 对无平方因子分子的合计至多为 1+D₃(n)=o(S(n))，因此尤金第 8 节的最少四项版本同样等价。第 353 页 Fact 14 及第 354 页开头的 D₆ 线性下界均只用于定位和区分第 346 页独立提问。阅读了 arXiv:2610.01899v1 第 8 节首段及其第 1 节相关定理。该文的大素因子限制及其他 D_k 结果没有给出本题两个方向中的完整解答。已保存的两条文献角色与各自范围一致。",
+  "source_digest": "74f84417e08d4e50f364267ba6e5126754646e6745d7159825601f6040fb3f3d",
+  "target_id": "proposition"
+}

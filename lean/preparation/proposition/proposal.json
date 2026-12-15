@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "positive integers $1\\le a_1<\\cdots<a_j=m$",
+      "id": "argument-order",
+      "lean_fragment": "      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an integer $y\\ge 0$ with $\\prod_{i=1}^{j}a_i!=y^2$",
+      "id": "square-witness",
+      "lean_fragment": "        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $m$ belongs to $F_k$ if there are $2\\le j\\le k$",
+      "id": "factor-count",
+      "lean_fragment": "  let hasRep (m j : ℕ) : Prop :=\n    2 ≤ j ∧\n      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧\n        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)\n  let inFk (k m : ℕ) : Prop := ∃ j : ℕ, j ≤ k ∧ hasRep m j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integer one is included among squarefree positive integers. An integer is squarefree if it is divisible by no square of a prime.",
+      "id": "squarefree-domain",
+      "lean_fragment": "  let count (P : ℕ → Prop) (n : ℕ) : ℕ := ((Finset.Icc 1 n).filter P).card\n  exact ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n    (count (fun m => Squarefree m ∧ inFk 4 m) n : ℝ) <\n      δ * (count Squarefree n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S(n)$ count squarefree positive integers up to $n$, and let $A(n)$ count those belonging to $F_4$.",
+      "id": "counting-range",
+      "lean_fragment": "  let count (P : ℕ → Prop) (n : ℕ) : ℕ := ((Finset.Icc 1 n).filter P).card\n  exact ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n    (count (fun m => Squarefree m ∧ inFk 4 m) n : ℝ) <\n      δ * (count Squarefree n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every real $\\delta>0$ there is a positive integer $N$ such that $A(n)<\\delta S(n)$ for all integers $n\\ge N$?",
+      "id": "eventual-density",
+      "lean_fragment": "  exact ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n    (count (fun m => Squarefree m ∧ inFk 4 m) n : ℝ) <\n      δ * (count Squarefree n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6bd043145297209a2b548f11a62341cebf3804d",
+  "reading": {
+    "en": {
+      "contribution": "The formulation expresses relative density zero as an eventual real inequality, with both counts taken over the same initial interval of positive integers.",
+      "credit": "Paul Erdős and Ronald L. Graham proposed the conjecture in On products of factorials, printed page 346. Fedir Yudin discusses the equivalent minimum-four formulation and the limits of his large-prime-factor argument in Section 8 of arXiv:2610.01899v1.",
+      "motivation": "Erdős and Graham exhibited squarefree endpoints that admit short square factorial products and asked how frequent such endpoints are among the squarefree integers.",
+      "statement": "Let $S(n)$ count squarefree positive integers up to $n$, and let $A(n)$ count those belonging to $F_4$. Is it true that for every real $\\delta>0$ there is a positive integer $N$ such that $A(n)<\\delta S(n)$ for all integers $n\\ge N$?",
+      "title": "Erdős and Graham’s conjecture on squarefree endpoints representable with at most four factorials"
+    },
+    "zh": {
+      "contribution": "题面将相对密度为零写成最终成立的实数不等式，分子与分母均在从一开始的同一闭区间内计数。",
+      "credit": "保罗·埃尔德什和罗纳德·L·格雷厄姆在《论阶乘的乘积》印刷页第 346 页提出猜想。费迪尔·尤金在 arXiv:2610.01899v1 第 8 节讨论等价的最少四项表述及其大素因子论证的范围。",
+      "motivation": "埃尔德什和格雷厄姆给出可用少数阶乘表示的无平方因子端点，并问这类端点在所有无平方因子正整数中有多常见。",
+      "statement": "记 $S(n)$ 为不超过 $n$ 的无平方因子正整数的个数，记 $A(n)$ 为其中属于 $F_4$ 的个数。是否对每个实数 $\\delta>0$ 都存在正整数 $N$，使所有整数 $n\\ge N$ 都满足 $A(n)<\\delta S(n)$？",
+      "title": "埃尔德什和格雷厄姆关于至多四个阶乘可表示的无平方因子端点的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-000401-25CD-ErdosGrahamAlmostAllSquarefreeEndpointsAvoidFourFactorials",
+  "review_scope": {
+    "boundary_cases": "阈值 N≥1 包含 n=N。S(n) 计入一而始终为正，冻结分子排除一。素数端点无多项表示，这与原刊第 341 页式 (9) 一致。",
+    "correspondence": {
+      "conclusion": "令 S(n) 为区间 [1,n] 内所有无平方因子整数的个数，A(n) 为该区间内属于冻结 F₄ 的无平方因子整数的个数。对任意正实数 δ，充分大的每个 n 都有 A(n) < δ S(n)。",
+      "correspondence": "最大值条件保证真正出现端点，按有限集合计数保证每个端点合计一次。冻结稿省略了原刊唯一的单项端点 1。分子只差 1 且 S(n) 趋于无穷，故两个最终不等式互推。",
+      "definitions": "第 341 页用 [1,n] 的子集、最大元 n、平方乘积和基数上界定义 F_k。第 342 页给出逐端点计数约定。冻结稿第 13、35 行及 Target.lean 第 6–14 行落实这些定义的密度等价版本。",
+      "hypotheses": "阶乘自变量是互异的正整数，严格递增排列后最大项为所计端点。另要求容差为正实数，计数上限和最终阈值处在正整数范围。",
+      "reviewer": "site-review-gANmx0FJMf11dorwUnNKAfRGny909vNm7xMHTmY329M",
+      "scope": "仅判定冻结的无平方因子 F₄ 相对密度猜想，关联的第 353–354 页材料用于厘清最少项与计数尺度。",
+      "source_statement": "ErGr76 印刷页第 346 页 Four factors 中讨论无平方因子端点的段落提出 “in fact it seems likely that almost all squarefree integers do not belong to F₄.”"
+    },
+    "dependencies": "静态对照 Mathlib 的自然数阶乘、StrictMono、Squarefree、Finset.Icc 与计数的实数强制转换。有限差异用 S(n) 趋于无穷消去，最少四项比较另用原刊第 342 页 Theorem 2 和无平方因子整数的正自然密度。",
+    "domains": "正整数阶乘自变量、自然数项数和平方根、整数上限以及实数容差。第 12 行的平方根取自然数与原刊整数平方根取绝对值等价。",
+    "nonvacuity": "任取正实数 δ 后，n 从所选阈值起有无穷多个取值。无平方因子端点 6 的 6!·5!·3! 为平方，显示分子中的表示条件可以达到。",
+    "preparer": "site-publication-e6bd043145297209a2b548f11a62341cebf3804d",
+    "reviewer": "site-review-gANmx0FJMf11dorwUnNKAfRGny909vNm7xMHTmY329M",
+    "source_sha256": "74f84417e08d4e50f364267ba6e5126754646e6745d7159825601f6040fb3f3d",
+    "target_digest": "d6980c72021206d94212660dacc08e0eba41486d6db2a1e7acca3f81fb494c58"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "On products of factorials, printed p. 346, Four factors, paragraph on squarefree members.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham gave squarefree examples and noted a fixed-prime cofactor result. Fedir Yudin discusses this exact density-zero question in Section 8 and states the restriction of his proof to endpoints with a very large prime factor.",
+    "revision": "e6bd043145297209a2b548f11a62341cebf3804d",
+    "sha256": "74f84417e08d4e50f364267ba6e5126754646e6745d7159825601f6040fb3f3d"
+  },
+  "source_digest": "74f84417e08d4e50f364267ba6e5126754646e6745d7159825601f6040fb3f3d",
+  "sources": {
+    "README.md": {
+      "sha256": "74f84417e08d4e50f364267ba6e5126754646e6745d7159825601f6040fb3f3d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  let hasRep (m j : ℕ) : Prop :=\n    2 ≤ j ∧\n      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧\n        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)\n  let inFk (k m : ℕ) : Prop := ∃ j : ℕ, j ≤ k ∧ hasRep m j\n  let count (P : ℕ → Prop) (n : ℕ) : ℕ := ((Finset.Icc 1 n).filter P).card\n  exact ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n    (count (fun m => Squarefree m ∧ inFk 4 m) n : ℝ) <\n      δ * (count Squarefree n : ℝ)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "d6980c72021206d94212660dacc08e0eba41486d6db2a1e7acca3f81fb494c58"
+  },
+  "target_id": "proposition"
+}
